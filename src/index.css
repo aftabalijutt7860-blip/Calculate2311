@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bakery-bg: #141110;
+  --color-bakery-surface: #1e1917;
+  --color-bakery-surface-alt: #28211e;
+  --color-bakery-surface-hover: #312824;
+  --color-bakery-border: #362c28;
+  --color-bakery-border-strong: #4a3c36;
+  --color-bakery-accent: #e09f3e;
+  --color-bakery-accent-hover: #ebb055;
+  --color-bakery-accent-dark: #b87c24;
+  --color-bakery-text: #f8f4f0;
+  --color-bakery-muted: #b0a39a;
+  --color-bakery-subtle: #8c7f76;
+  --color-bakery-green: #4caf50;
+  --color-bakery-green-hover: #58bd5c;
+  --color-bakery-red: #e05252;
+  --color-bakery-red-bg: rgba(224, 82, 82, 0.14);
+  --color-bakery-red-border: rgba(224, 82, 82, 0.34);
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-bakery-bg);
+    color: var(--color-bakery-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+  }
+
+  /* Hide number input spinners for clean bakery keypad entry */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Subtle horizontal scroll suppression for category tab bar on mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
